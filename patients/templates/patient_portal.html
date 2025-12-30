@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+
 {% load static %}
 
 {% block content %}
@@ -224,7 +225,7 @@
           <h5 class="fw-bold mb-3">
             INTERNATIONAL CARE
           </h5>
-          <a href="#" class="btn btn-primary rounded-pill px-4">
+          <a href="{% url 'doctor_portal' %}" class="btn btn-primary rounded-pill px-4">
             Read More
           </a>
         </div>
@@ -243,7 +244,7 @@
           <h5 class="fw-bold mb-3">
             HEALTH PACKAGES
           </h5>
-          <a href="#" class="btn btn-primary rounded-pill px-4">
+          <a href="{% url 'patient_portal' %}"  class="btn btn-primary rounded-pill px-4">
             Read More
           </a>
         </div>
@@ -262,7 +263,7 @@
           <h5 class="fw-bold mb-3">
             COMPREHENSIVE CLINIC
           </h5>
-          <a href="#" class="btn btn-primary rounded-pill px-4">
+          <a href="{% url 'tele_portal' %}"  class="btn btn-primary rounded-pill px-4">
             Read More
           </a>
         </div>

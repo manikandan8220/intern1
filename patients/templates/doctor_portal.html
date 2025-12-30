@@ -1,94 +1,160 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Doctor Portal{% endblock %}
+
 {% block content %}
 
 
 <!-- cotent 1 -->
 
 
+
+{% if section %}
 <div class="container-fluid px-0">
-  <div
-    class="d-flex align-items-center justify-content-center text-center"
-    style="
-      min-height:75vh;
-      background:
-        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)),
-        url('{% static 'images/pic9.jpg' %}') center/cover no-repeat;
-    ">
-    <div
-      class="bg-white bg-opacity-10 text-white p-4 p-md-5 rounded-4 shadow-lg"
-      style="backdrop-filter:blur(14px); max-width:700px;"
-    >
-      <h1 class="fw-bold mb-3 display-5 display-md-4">
-        Doctor Clinical Portal
+  <div class="hero-section d-flex align-items-center justify-content-center text-center"
+       style="background-image:url('{{ section.background_image.url }}');">
+
+    <div class="hero-content text-white p-4 p-md-5 rounded-4 shadow-lg">
+      <h1 class="hero-title fw-bold mb-3">
+        {{ section.title }}
       </h1>
 
-      <p class="fs-6 fs-md-5 mb-4 opacity-90">
-        A secure medical workspace for doctors to monitor patient health,
-        review clinical reports, track vital signs, and make informed
-        treatment decisions in real time.
+      <p class="hero-subtitle mb-0">
+        {{ section.subtitle }}
       </p>
     </div>
+
+  </div>
+</div>
+{% endif %}
+<style>
+  .hero-section {
+  min-height: 75vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55));
+}
+
+.hero-content {
+  position: relative;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  max-width: 700px;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  opacity: .9;
+}
+
+@media (max-width: 991px) {
+  .hero-section {
+    min-height: 65vh;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-section {
+    min-height: 60vh;
+    padding: 20px;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-content {
+    backdrop-filter: blur(8px);
+  }
+}
+
+</style>
+
+
+
+
+
+
+
+
+<!-- cotent 2-->
+
+
+
+<div class="container my-5 text-center" >
+  <h1 class="fw-bold mb-3"
+      style="color:#0f4c81; font-size:clamp(28px, 5vw, 46px);">
+    Doctor Portal
+  </h1>
+
+  <p class="text-muted mx-auto"
+     style="max-width:700px; font-size:clamp(14px, 2.5vw, 18px);">
+    A smart, secure and technology-driven platform empowering doctors
+    to deliver quality healthcare anytime, anywhere.
+  </p>
+
+  <div class="mx-auto mt-3"
+       style="width:90px; height:4px; background:#0f4c81; border-radius:5px;">
   </div>
 </div>
 
 
-<!-- cotent 1 -->
+
+<!-- Portal View Section -->
 
 
-<div class="container my-5">
-  <div class="row align-items-center g-5">
 
-    <!-- LEFT IMAGE -->
-    <div class="col-12 col-lg-6 text-center">
-      <img
-        src="{% static 'images/pic10.jpg' %}"
-        alt="Doctor Portal"
-        class="img-fluid rounded-4 shadow-lg"
-        style="max-height:520px; object-fit:cover;"
-      >
+{% if portal %}
+<div class="container my-5 portal-section">
+  <div class="row align-items-center gy-5">
+    <div class="col-12 col-lg-6 text-center order-1 order-lg-1">
+      <img src="{{ portal.image.url }}"
+           class="portal-img"
+           alt="{{ portal.heading }}">
     </div>
+    <div class="col-12 col-lg-6 order-2 order-lg-2 text-center text-lg-start">
 
-    <!-- RIGHT CONTENT -->
-    <div class="col-12 col-lg-6">
+      <h2 class="fw-bold mb-3 portal-title">
+        {{ portal.heading }}
+      </h2>
 
-      <h1 class="fw-bold mb-3" style="color:#0f4c81;">
-        Doctor Clinical Portal
-      </h1>
-
-      <p class="fs-5 text-muted mb-4">
-        A secure and intelligent healthcare workspace designed for doctors to
-        monitor patient vitals, review medical history, analyze clinical data,
-        and make faster, informed treatment decisions.
+      <p class="text-muted mb-4">
+        {{ portal.description }}
       </p>
 
-      <ul class="list-unstyled mb-4">
-        <li class="mb-2">
-          <i class="bi bi-check-circle-fill text-success me-2"></i>
-          Real-time patient vital monitoring
-        </li>
-        <li class="mb-2">
-          <i class="bi bi-check-circle-fill text-success me-2"></i>
-          Access complete medical records
-        </li>
-        <li class="mb-2">
-          <i class="bi bi-check-circle-fill text-success me-2"></i>
-          Clinical reports & analytics dashboard
-        </li>
-        <li class="mb-2">
-          <i class="bi bi-check-circle-fill text-success me-2"></i>
-          Secure doctor-only access
-        </li>
+      <ul class="list-unstyled mb-4 portal-list">
+        <li>✔ {{ portal.feature_1 }}</li>
+        <li>✔ {{ portal.feature_2 }}</li>
+        <li>✔ {{ portal.feature_3 }}</li>
+        <li>✔ {{ portal.feature_4 }}</li>
       </ul>
 
-      <div class="d-flex flex-wrap gap-3">
-        <a href="#" class="btn btn-primary px-4 rounded-pill">
-          View Patients
+      <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+        <a href="{{ portal.button_primary_url }}" class="btn btn-primary rounded-pill px-4">
+          {{ portal.button_primary_text }}
         </a>
-
-        <a href="#" class="btn btn-outline-primary px-4 rounded-pill">
-          Clinical Dashboard
+        <a href="{{ portal.button_secondary_url }}" class="btn btn-outline-primary rounded-pill px-4">
+          {{ portal.button_secondary_text }}
         </a>
       </div>
 
@@ -96,59 +162,154 @@
 
   </div>
 </div>
+{% endif %}
+<style>
+  .portal-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+}
+
+.portal-title {
+  color: #0f4c81;
+}
+
+.portal-list li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+@media (max-width: 991px) {
+  .portal-img {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 767px) {
+  .portal-img {
+    max-height: 280px;
+  }
+
+  .portal-title {
+    font-size: 1.8rem;
+  }
+
+  .portal-list li {
+    font-size: .95rem;
+  }
+}
+</style>
 
 
 
-<div class="container my-5">
-  <div class="row align-items-center g-5">
+
+
+<!-- .........content -3 ..........-->
+
+
+<div class="container my-5 text-center" >
+  <h2 class="fw-bold mb-3" style="color:#0f4c81; font-size:42px;">
+    Doctor Portal Overview
+  </h2>
+  <div class="mx-auto"
+       style="width:80px; height:4px; background:#0f4c81; border-radius:4px;">
+  </div>
+</div>
+
+
+<!-- .........content -4 ..........-->
+
+
+{% if intro %}
+<div class="container my-5 intro-section">
+  <div class="row align-items-center gy-5">
 
     <!-- LEFT CONTENT -->
-    <div class="col-12 col-lg-6">
+    <div class="col-12 col-lg-6 text-center text-lg-start">
 
-      <h1 class="fw-bold mb-3" style="color:#0f4c81;">
-        Doctor Portal
+      <h1 class="fw-bold mb-3 intro-title">
+        {{ intro.heading }}
       </h1>
 
-      <p class="fs-5 text-muted mb-4">
-       Back in the day, we realised that just as innovation in medical science is elementary to the growth of healthcare, we need to bring innovation in how we take quality healthcare to everyone.
-        We realised that it is not merely a transaction of health services between a patient and doctor. It is trust that fosters a healthy relationship in the journey of health.
-        As we move with the times, we realise that technology has a huge role in making our services way more efficient. And by its application, way more human as well.
-        We have a dream. Our dream is to be available to you round the clock, wherever you are and whenever you want. We want to be just one tap away from you, and this will be the beginning of consumer-centric healthcare.
+      <p class="text-muted mb-4 intro-desc">
+        {{ intro.description }}
       </p>
 
       <div class="mb-4">
         <p class="mb-2">
           <i class="bi bi-check-circle-fill text-success me-2"></i>
-          Take Care
-        </p>
-       
-        <p class="mb-2">
-          <i class="bi bi-check-circle-fill text-success me-2"></i>
-          Dr. Devi Prasad Shetty
+          {{ intro.point_1 }}
         </p>
         <p class="mb-2">
           <i class="bi bi-check-circle-fill text-success me-2"></i>
-          Founder and Chairman
+          {{ intro.point_2 }}
+        </p>
+        <p class="mb-2">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>
+          {{ intro.point_3 }}
         </p>
       </div>
 
     </div>
 
     <!-- RIGHT IMAGE -->
-    <div class="col-12 col-lg-6">
+    <div class="col-12 col-lg-6 text-center">
       <img
-        src="{% static 'images/doc1.jpg' %}"
-        alt="Doctor Portal"
-        class="img-fluid rounded-4 shadow-lg w-100"
-        style="max-height:520px; object-fit:cover;"
+        src="{{ intro.image.url }}"
+        alt="{{ intro.heading }}"
+        class="intro-img"
       >
     </div>
 
   </div>
 </div>
+{% endif %}
+
+<style>
+  /* Title */
+.intro-title {
+  color: #0f4c81;
+}
+
+/* Image */
+.intro-img {
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+  object-fit: cover;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .intro-img {
+    height: 520px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .intro-img {
+    height: 380px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .intro-img {
+    height: auto;
+  }
+
+  .intro-title {
+    font-size: 1.8rem;
+  }
+
+  .intro-desc {
+    font-size: 1rem;
+  }
+}
+
+</style>
 
 {% endblock %}
-
-
-
-

@@ -4,46 +4,112 @@
 {% block content %}
 
 
+
+<!-- ...........SECTION TITLE........... -->
+
+
+<div class="container text-center my-5">
+  <h1 class="section-title">About Our Healthcare</h1>
+  <p class="section-subtitle">
+    Caring for life with technology, trust, and compassion
+  </p>
+</div>
+<style>
+  .section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: brown;
+}
+.section-subtitle {
+  color: #6c757d;
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 10px auto 0;
+}
+
+@media (max-width: 767px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    padding: 0 15px;
+  }
+}
+
+</style>
+
+
+
 <div class="container my-5">
-  <div class="row align-items-center g-5">
+  <div class="row align-items-center gy-5">
 
     <!-- LEFT IMAGE GRID -->
     <div class="col-12 col-lg-6">
       <div class="row g-3">
+
         <div class="col-6">
-          <img src="{% static 'images/pic1.jpg' %}" class="img-fluid rounded-4 shadow-lg w-100" alt="Image 1" style="object-fit:cover; height:250px;">
+          <img src="{% static 'images/pic1.jpg' %}" class="about-img" alt="">
         </div>
+
         <div class="col-6">
-          <img src="{% static 'images/pic5.jpg' %}" class="img-fluid rounded-4 shadow-lg w-100" alt="Image 2" style="object-fit:cover; height:250px;">
+          <img src="{% static 'images/pic5.jpg' %}" class="about-img" alt="">
         </div>
+
         <div class="col-6">
-          <img src="{% static 'images/pic6.jpg' %}" class="img-fluid rounded-4 shadow-lg w-100" alt="Image 3" style="object-fit:cover; height:250px;">
+          <img src="{% static 'images/pic6.jpg' %}" class="about-img" alt="">
         </div>
+
         <div class="col-6">
-          <img src="{% static 'images/pic7.jpg' %}" class="img-fluid rounded-4 shadow-lg w-100" alt="Image 4" style="object-fit:cover; height:250px;">
+          <img src="{% static 'images/pic7.jpg' %}" class="about-img" alt="">
         </div>
+
       </div>
     </div>
 
     <!-- RIGHT CONTENT -->
     <div class="col-12 col-lg-6">
-      <h2 class="fw-bold mb-4" style="color:#0f4c81;">About Us</h2>
-        <p class="fs-5 text-muted mb-4">
-        We provide comprehensive healthcare solutions that prioritize patient safety and well-being.  
-        Our platform delivers advanced clinical analytics to support accurate medical decisions.  
-        Real-time monitoring ensures timely interventions and continuous health tracking.  
-        A dedicated team of experts collaborates to maintain high-quality, personalized care.  
-        We combine technology and expertise to create a seamless, secure healthcare experience.
-        </p>
+      <h2 class="fw-bold mb-3" style="color: rgb(228, 45, 216);">The About Us</h2>
 
+      <p class="text-muted mb-4" style="line-height:1.8;">
+        We provide comprehensive healthcare solutions that prioritize patient safety and well-being.
+        Our platform delivers advanced clinical analytics to support accurate medical decisions.
+        Real-time monitoring ensures timely interventions and continuous health tracking.
+        A dedicated team of experts collaborates to maintain high-quality, personalized care.
+        We combine technology and expertise to create a seamless, secure healthcare experience.
+      </p>
 
       <div class="d-flex flex-wrap gap-3">
-        <a href="#" class="btn btn-primary rounded-pill px-4 shadow-sm">Explore Services</a>
-        <a href="{% url 'contact' %}" class="btn btn-outline-primary rounded-pill px-4 shadow-sm">Contact Us</a>
+        <a href="{% url 'doctor_portal' %}" class="btn  rounded-pill px-4" style="background-color: darkorange;">Explore Services</a>
+        <a href="{% url 'contact' %}" class="btn  rounded-pill px-4" style="background-color: darkkhaki;">Contact Us</a>
       </div>
     </div>
+
   </div>
 </div>
+<style>
+  .about-img {
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .about-img {
+    height: 250px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-img {
+    height: auto;
+  }
+}
+</style>
+
+
 
 
 
@@ -51,23 +117,55 @@
 <!-- ===== DETAILS SECTION ===== -->
 
 
+<div class="container text-center my-5">
+  <h1 class="mv-title">Our Purpose</h1>
+  <p class="mv-subtitle">
+    Driving innovation and compassion in digital healthcare
+  </p>
+</div>
+<style>
+  .mv-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #0f4c81;
+}
+
+.mv-subtitle {
+  font-size: 1.1rem;
+  color: #6c757d;
+  max-width: 650px;
+  margin: 10px auto 0;
+}
+
+@media (max-width: 767px) {
+  .mv-title {
+    font-size: 1.9rem;
+  }
+
+  .mv-subtitle {
+    font-size: 1rem;
+    padding: 0 15px;
+  }
+}
+
+</style>
+
+
+
 <div class="container my-5">
-  <div class="row align-items-center g-5">
+  <div class="row align-items-center gy-5">
+
     <!-- LEFT CONTENT -->
     <div class="col-12 col-lg-6">
-      <h2 class="fw-bold mb-3" style="color:#0f4c81;">
-        Our Mission
-      </h2>
-      <p class="fs-5 text-muted mb-4">
+      <h2 class="fw-bold mb-3" style="color: darkseagreen;">Our Mission</h2>
+      <p class="text-muted mb-4">
         To empower hospitals and clinics with real-time clinical intelligence,
         enabling doctors and healthcare professionals to make faster and more
         informed decisions for better patient outcomes.
       </p>
 
-      <h2 class="fw-bold mb-3" style="color:#0f4c81;">
-        Our Vision
-      </h2>
-      <p class="fs-5 text-muted">
+      <h2 class="fw-bold mb-3" style="color: fuchsia;">Our Vision</h2>
+      <p class="text-muted">
         To be the leading digital healthcare platform providing
         innovative, secure, and accessible solutions for global
         healthcare providers.
@@ -79,14 +177,35 @@
       <img
         src="{% static 'images/pic4.jpg' %}"
         alt="About Us"
-        class="img-fluid rounded-4 shadow-lg w-100"
-        style="max-height:500px; object-fit:cover;"
+        class="mission-img"
       >
     </div>
+
   </div>
 </div>
+<style>
+  .mission-img {
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+  object-fit: cover;
+}
 
+@media (min-width: 768px) {
+  .mission-img {
+    height: 450px;
+  }
+}
 
+@media (max-width: 767px) {
+  .mission-img {
+    height: auto;
+  }
+}
+
+</style>
+
+<!-- ===== DETAILS SECTION ===== -->
 
 
 <div class="container my-5">

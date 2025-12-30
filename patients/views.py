@@ -2,9 +2,77 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Patient, HealthRecord
 from .forms import PatientForm, HealthForm
 
-# Overview Page
+# .........overview............
+
+from django.shortcuts import render
+from .models import (
+    HospitalSection,
+    CarouselSlide,
+    SmartHealthcareSection,
+    TrustedHospitalSection,
+    FeatureSection
+)
+
 def overview(request):
-    return render(request, "overview.html")
+    hospital = HospitalSection.objects.filter(is_active=True).first()
+    slides = CarouselSlide.objects.filter(is_active=True).order_by('order')
+    smart = SmartHealthcareSection.objects.filter(is_active=True).first()
+    trusted_sections = TrustedHospitalSection.objects.filter(is_active=True).order_by('order')
+    feature_sections = FeatureSection.objects.filter(is_active=True).order_by('order')
+    
+    return render(request, 'overview.html', {
+        'hospital': hospital,
+        'slides': slides,
+        'smart': smart,
+        'trusted_sections': trusted_sections,
+        'feature_sections': feature_sections,
+    })
+
+
+#............. doctor................
+
+from django.shortcuts import render
+from .models import DoctorPortalSection, PortalView, DoctorPortalIntro
+
+
+def doctor_portal(request):
+    section = DoctorPortalSection.objects.filter(is_active=True).first()
+    portal = PortalView.objects.filter(is_active=True).first()
+    intro = DoctorPortalIntro.objects.filter(is_active=True).first()
+
+    return render(request, 'doctor_portal.html', {
+        'section': section,
+        'portal': portal,
+        'intro': intro,
+    })
+
+
+
+# .............about............
+
+from django.shortcuts import render
+from .models import AboutUsSection, MissionVision, FAQ
+
+def about(request):
+    about = AboutUsSection.objects.filter(is_active=True).first()
+    mission_vision = MissionVision.objects.filter(is_active=True).first()
+    faqs = FAQ.objects.filter(is_active=True)
+
+    return render(request, 'about.html', {
+        'about': about,
+        'mission_vision': mission_vision,
+        'faqs': faqs
+    })
+
+
+
+
+
+
+
+
+
+
 
 
 # ---------- LOGIN (ANYONE CAN LOGIN) ----------
@@ -122,8 +190,7 @@ def patient_delete(request, pk):
 
 from django.shortcuts import render
 
-def doctor_portal(request):
-    return render(request, 'doctor_portal.html')
+
 
 def patient_portal(request):
     return render(request, 'patient_portal.html')
@@ -131,8 +198,6 @@ def patient_portal(request):
 def tele_portal(request):
     return render(request, 'tele_portal.html')
 
-def about(request):
-    return render(request, 'about.html')
 
 def contact(request):
     return render(request, 'contact.html')

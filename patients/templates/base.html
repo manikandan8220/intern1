@@ -2,413 +2,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Healthcare Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Healthcare Portal{% endblock %}</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Bootstrap CSS & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <style>
-        /* ================= MEDICAL COLOR SYSTEM ================= */
-        :root{
-            --primary:#0f4c81;      
-            --accent:#17b3a3;      
-            --dark:#0f172a;
-            --light:#f8fafc;
-            --glass:rgba(255,255,255,.95);
-        }
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        body{ 
-            background:#eef4fb;
-            font-family:'Inter','Segoe UI',sans-serif;
-            color:#1e293b;
-        }
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        /* ================= NAVBAR ================= */
-
-
-.top-header {
-  background-color: #ffffff;
-  font-size: 17px;        
+<style>
+:root{
+  --primary:#43cbd2;
+  --accent:#247ca9;
 }
 
-.top-header span {
-  font-size: 17px;
-  color: #222;
+/* ===== TOP HEADER ===== */
+.top-header{
+  background:#fff;
+  font-size:20px;
+  padding:6px 0;
+  border-bottom:1px solid #e5e7eb;
 }
+.top-header span{color:#333;}
+.top-header i{color:#dc3545;font-size:15px;}
+.top-header .divider{color:#aaa;}
+.top-header .emergency{color:#dc3545;font-weight:700;}
 
-.top-header i {
-  font-size: 18px;     
-  vertical-align: middle;
+/* ===== NAVBAR ===== */
+.medical-navbar{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  padding:14px 0;
+  position:sticky;
+  top:0;
+  z-index:1000;
 }
-
-.top-header .text-primary {
-  font-size: 18px;
-  font-weight: 600;
+.navbar-brand{
+  color:#fff !important;
+  font-size:26px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
-
-.top-header .text-danger {
-  font-size: 18px;
-  font-weight: 700;
+.brand-logo{
+  width:49px;
+  height:49px;
+  border-radius:50%;
+  background:#fff;
+  padding:4px;
 }
-
-/* Divider spacing fix */
-.top-header .fw-semibold {
-  gap: 16px;
+.navbar-nav{align-items:center;}
+.nav-link{
+  position:relative;
+  color:#eaf6ff !important;
+  font-weight:600;
+  font-size:17px;
+  padding:8px 14px;
 }
-
-/* Affiliation text */
-.top-header small {
-  font-size: 15px;
-  font-weight: 500;
+.nav-link::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-2px;
+  width:0%;
+  height:3px;
+  background:#fff;
+  transition:.3s;
+  border-radius:4px;
 }
+.nav-link:hover::after,
+.nav-link.active::after{
+  width:100%;
+}
+.btn-nav{
+  background:#c32b3a;
+  color:#fff;
+  border-radius:30px;
+  padding:6px 18px;
+  font-size:16px;
+  font-weight:600;
+}
+.login-btn{background:chocolate;color:#fff;}
+.user-name{color:#fff;font-size:16px;font-weight:600;margin-right:10px;}
+.navbar-toggler{border:2px solid #fff;}
+.navbar-toggler-icon{filter:invert(1);}
 
-/* =========================
-   RESPONSIVE (Mobile)
-========================= */
-
-@media (max-width: 768px) {
-  .top-header {
-    font-size: 15px;
+/* ===== MOBILE FIX ===== */
+@media(max-width:991px){
+  .navbar-collapse{
+    background:var(--primary);
+    padding:15px;
+    border-radius:12px;
+    margin-top:12px;
   }
-
-  .top-header span,
-  .top-header .text-primary,
-  .top-header .text-danger {
-    font-size: 16px;
-  }
+  .nav-link{font-size:16px;padding:10px 0;}
+  .user-name{display:block;text-align:center;margin:10px 0;}
+  .btn-nav{width:100%;text-align:center;}
 }
 
+/* ======== FOOTER ====== */
+.medical-footer{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  padding:60px 0 30px;
+  margin-top:70px;
+  border-top-left-radius:40px;
+  border-top-right-radius:40px;
+}
+.medical-footer h4{font-size:22px;font-weight:700;}
+.medical-footer h5{font-size:18px;font-weight:700;}
+.medical-footer p,
+.medical-footer a{font-size:15px;color:#dbeafe;}
+.medical-footer a{text-decoration:none;}
+.medical-footer a:hover{color:#fff;}
+.footer-brand img{width:20px;height:40px;border-radius:50%;background:#fff;padding:4px;}
+.footer-social a{
+  display:inline-flex;width:38px;height:38px;
+  align-items:center;justify-content:center;
+  border-radius:50%;background:rgba(255,255,255,.25);
+  color:#fff;margin-right:8px;
+}
+.footer-social a:hover{background:#fff;color:var(--primary);}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px;font-weight:600;}
 
+/* ===== MOBILE 320px ===== */
+@media(max-width:576px){
+  .top-header{font-size:13px;text-align:center;}
+  .top-header .divider{display:none;}
+  .navbar-brand{font-size:20px;}
+  .brand-logo{width:36px;height:36px;}
+  .nav-link{font-size:15px;padding:10px 0;}
+  .navbar-collapse{background:var(--primary);padding:14px;border-radius:14px;margin-top:12px;}
+  .user-name{display:block;text-align:center;margin-bottom:8px;font-size:15px;}
+  .btn-nav{font-size:15px;padding:6px 16px;width:100%;}
+  .footer-bottom{flex-direction:column;text-align:center;gap:10px;}
+}
 
-
-
-
-            /* NAVBAR */
-            .medical-navbar{
-            background:linear-gradient(135deg,var(--primary),var(--accent));
-            padding:14px 0;
-            position:sticky;
-            top:0;
-            z-index:1200;
-            }
-            .navbar-brand{
-            font-size:24px;
-            font-weight:700;
-            }
-            .nav-link{
-            color:#e0f2fe !important;
-            font-weight:600;
-            margin:0 6px;
-            }
-            .nav-link:hover{
-            color:#fff !important;
-            }
-            .btn-nav{
-            background:#fff;
-            color:var(--primary);
-            border-radius:30px;
-            padding:8px 22px;
-            font-weight:600;
-            }
-
-        /* ================= MAIN ================= */
-        main{
-            min-height:70vh;
-        }
-
-        /* ================= FOOTER ================= */
-        .medical-footer{
-            background:linear-gradient(135deg,var(--primary),var(--accent));
-            color:#fff;
-            padding:80px 0 35px;
-            margin-top:80px;
-            border-top-left-radius:50px;
-            border-top-right-radius:50px;
-            box-shadow:0 -8px 25px rgba(0,0,0,.25);
-        }
-
-        .medical-footer h4,
-        .medical-footer h5{
-            font-weight:700;
-        }
-
-        .medical-footer ul{
-            list-style:none;
-            padding:0;
-        }
-
-        .medical-footer ul li{
-            margin-bottom:10px;
-        }
-
-        .medical-footer a{
-            color:#dbeafe;
-            text-decoration:none;
-            font-weight:500;
-        }
-
-        .medical-footer a:hover{
-            color:#fff;
-            text-decoration:underline;
-        }
-
-        /* BRAND */
-        .footer-brand img{
-            width:90px;
-            height:90px;
-            border-radius:50%;
-            background:#fff;
-            padding:4px;
-        }
-
-        .footer-brand p{
-            opacity:.9;
-            font-size:14.5px;
-            line-height:1.7;
-        }
-
-        /* SOCIAL */
-        .footer-social a{
-            display:inline-flex;
-            align-items:center;
-            justify-content:center;
-            width:38px;
-            height:38px;
-            border-radius:50%;
-            background:rgba(255,255,255,.2);
-            margin-right:8px;
-            color:#fff;
-            font-size:18px;
-            transition:.3s;
-        }
-
-        .footer-social a:hover{
-            background:#fff;
-            color:var(--primary);
-        }
-
-        /* BOTTOM */
-        .medical-footer hr{
-            border-color:rgba(255,255,255,.35);
-            margin:35px 0 25px;
-        }
-
-        .footer-bottom{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            flex-wrap:wrap;
-            gap:12px;
-        }
-
-        .footer-bottom p{
-            margin:0;
-            font-weight:600;
-        }
-
-        .footer-bottom-links span{
-            margin:0 8px;
-            opacity:.6;
-        }
-
-        @media(max-width:768px){
-            .footer-bottom{
-                flex-direction:column;
-                text-align:center;
-            }
-        }
-    </style>
+/* TABLET / LAPTOP RESPONSIVE */
+@media(min-width:577px) and (max-width:767px){
+  .navbar-brand{font-size:22px;}
+  .nav-link{font-size:16px;}
+  .btn-nav,.user-name{font-size:16px;}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .navbar-brand{font-size:24px;}
+  .nav-link{font-size:16px;}
+}
+@media(min-width:1024px){
+  .navbar-brand{font-size:30px;}
+  .nav-link{font-size:18px;margin:0 12px;}
+}
+</style>
 </head>
-
 <body>
 
-<!-- ================= NAVBAR ================= -->
-
-<!-- TOP INFO BAR -->
-<div class="top-header py-2 border-bottom">
-  <div class="container">
-    <div class="row align-items-center text-center text-lg-start">
-
-      <!-- LEFT LOGO -->
-      <div class="col-lg-3 mb-2 mb-lg-0 d-flex justify-content-center justify-content-lg-start align-items-center gap-2">
-      </div>
-
-      <!-- CONTACT INFO -->
-      <div class="col-lg-9 mb-2 mb-lg-0">
-        <div class="d-flex flex-wrap justify-content-center gap-4 small fw-semibold">
-            |
-
-          <span>
-            <i class="bi bi-telephone-fill text-danger"></i>
-            Enquiries: <span class="text-primary">+91 80 6215 3300</span>
-          </span> |
-
-          <span>
-            <i class="bi bi-calendar-check-fill text-danger"></i>
-            Appointment: <span class="text-primary">+91 80 6215 3400</span>
-          </span>|
-
-          <span>
-            <i class="bi bi-exclamation-triangle-fill text-danger"></i>
-            Emergency: <span class="text-danger fw-bold">1800 123 1133</span>
-          </span>
-
-        </div>
-      </div>
-    </div>
+<!-- ===== TOP HEADER ===== -->
+<div class="top-header">
+  <div class="container d-flex justify-content-center justify-content-md-end gap-3 flex-wrap">
+    <span><i class="bi bi-telephone-fill"></i> +91 80 6215 3300</span>
+    <span class="divider">|</span>
+    <span><i class="bi bi-calendar-check-fill"></i> +91 80 6215 3400</span>
+    <span class="divider">|</span>
+    <span class="emergency"><i class="bi bi-exclamation-triangle-fill"></i> 1800 123 1133</span>
   </div>
 </div>
 
-
-
-
-
-<nav class="navbar navbar-expand-lg navbar-dark medical-navbar">
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg medical-navbar">
   <div class="container">
-
-    <!-- BRAND -->
-    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'overview' %}">
-      <img src="{% static 'images/name1.jpg' %}"
-           style="width:45px;height:45px;border-radius:50%;background:#fff;padding:4px">
+    <a class="navbar-brand" href="{% url 'overview' %}">
+      <img src="{% static 'images/name1.jpg' %}" class="brand-logo">
       Healthcare Hospital
     </a>
-
-    <!-- TOGGLER -->
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
       <span class="navbar-toggler-icon"></span>
     </button>
-
-    <!-- MENU -->
     <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav mx-auto">
-
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'doctor_portal' %}">
-            <i class="bi bi-heart-pulse"></i> Doctor Portal
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'patient_portal' %}">
-            <i class="bi bi-person"></i> Patient Portal
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'tele_portal' %}">
-            <i class="bi bi-camera-video"></i> Tele Portal
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'about' %}">
-            <i class="bi bi-info-circle"></i> About Us
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'contact' %}">
-            <i class="bi bi-telephone"></i> Contact Us
-          </a>
-        </li>
-
+      <ul class="navbar-nav mx-auto text-center">
+        <li class="nav-item"><a class="nav-link" href="{% url 'doctor_portal' %}">Doctor</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'patient_portal' %}">Patient</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'tele_portal' %}">Tele</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
       </ul>
-
-      <!-- LOGIN / USER -->
       {% if user.is_authenticated %}
-        <span class="text-white fw-semibold me-3">
-          <i class="bi bi-person-circle"></i> {{ user.username }}
-        </span>
+        <span class="user-name">{{ user.username }}</span>
         <a href="{% url 'logout' %}" class="btn btn-nav">Logout</a>
       {% else %}
-        <a href="{% url 'login' %}" class="btn btn-nav">Login</a>
+        <a href="{% url 'login' %}" class="btn btn-nav login-btn">Login</a>
       {% endif %}
     </div>
   </div>
 </nav>
 
-<!-- ================= CONTENT ================= -->
-<main class="container mt-4 mb-5">
-    {% block content %}{% endblock %}
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+  {% block content %}{% endblock %}
 </main>
 
-<!-- ================= FOOTER ================= -->
+<!-- ===== FOOTER ===== -->
 <footer class="medical-footer">
   <div class="container">
     <div class="row gy-4">
-
-      <div class="col-lg-4">
-        <div class="footer-brand">
-          <img src="{% static 'images/name1.jpg' %}">
-          <h4>Healthcare Portal</h4>
-          <p>
-            Secure hospital-grade patient monitoring and clinical analytics
-            platform delivering real-time medical intelligence.
-          </p>
+      <!-- BRAND -->
+      <div class="col-lg-4 col-md-6">
+        <img src="{% static 'images/name1.jpg' %}" class="img-fluid mb-3" style="width:80px;border-radius:50%;background:#fff;padding:4px;">
+        <h4>Healthcare Portal</h4>
+        <p>Secure hospital-grade patient monitoring and healthcare management platform trusted by doctors and patients.</p>
+        <div class="footer-social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
         </div>
       </div>
 
+      <!-- QUICK LINKS -->
       <div class="col-lg-2 col-md-6">
-        <h5>Platform</h5>
-        <ul>
-          <li><a href="{% url 'overview' %}">Dashboard</a></li>
-          <li><a href="#">Patients</a></li>
-          <li><a href="#">Vitals</a></li>
-          <li><a href="#">Reports</a></li>
-          <li><a href="#">Analytics</a></li>
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'overview' %}">Home</a></li>
+          <li><a href="{% url 'doctor_portal' %}">Doctor</a></li>
+          <li><a href="{% url 'patient_portal' %}">Patient</a></li>
+          <li><a href="{% url 'tele_portal' %}">Tele Medicine</a></li>
         </ul>
       </div>
 
+      <!-- RESOURCES -->
       <div class="col-lg-3 col-md-6">
         <h5>Resources</h5>
-        <ul>
-          <li><a href="#">Security</a></li>
-          <li><a href="#">User Guide</a></li>
+        <ul class="list-unstyled">
+          <li><a href="#">Help Center</a></li>
           <li><a href="#">Documentation</a></li>
-          <li><a href="#">Support</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">System Status</a></li>
         </ul>
       </div>
 
-      <div class="col-lg-3">
-        <h5>Contact</h5>
+      <!-- CONTACT -->
+      <div class="col-lg-3 col-md-6">
+        <h5>Contact Us</h5>
+        <p><i class="bi bi-geo-alt-fill"></i> Chennai, Tamil Nadu, India</p>
         <p><i class="bi bi-envelope-fill"></i> support@healthcare.com</p>
         <p><i class="bi bi-telephone-fill"></i> +91 98765 43210</p>
-        <p><i class="bi bi-geo-alt-fill"></i> Thenkasi, India</p>
-
-        <div class="footer-social mt-2">
-          <a href="#"><i class="bi bi-linkedin"></i></a>
-          <a href="#"><i class="bi bi-twitter-x"></i></a>
-          <a href="#"><i class="bi bi-facebook"></i></a>
-        </div>
+        <p><i class="bi bi-clock-fill"></i> 24/7 Emergency Support</p>
       </div>
-
     </div>
-
     <hr>
-
-    <div class="footer-bottom">
-      <p>© {{ now|date:"Y" }} Healthcare Portal</p>
-      <div class="footer-bottom-links">
-        <a href="#">Privacy</a>
-        <span>|</span>
-        <a href="#">Terms</a>
-        <span>|</span>
-        <a href="#">Compliance</a>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+      <p>© {{ now|date:"Y" }} Healthcare Portal. All Rights Reserved.</p>
+      <div>
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms & Conditions</a>
       </div>
     </div>
   </div>
 </footer>
 
-<script>
-window.addEventListener('scroll',()=>{
- const nav=document.querySelector('.medical-navbar');
- window.scrollY>20
-   ? nav.classList.add('navbar-scrolled')
-   : nav.classList.remove('navbar-scrolled');
-});
-</script>
 </body>
 </html>
-

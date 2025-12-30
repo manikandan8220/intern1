@@ -1,139 +1,310 @@
 {% extends "base.html" %}
-{% block content %}
+
 {% load static %}
 
-<!-- ================= HEADER ================= -->
+{% block content %}
 
-<section class="container my-5 py-5">
-  <div class="row align-items-center gy-5">
 
-    <!-- IMAGE -->
-    <div class="col-12 col-md-6 order-1">
-      <img
-        src="{% static 'images/pic2.jpg' %}"
-        alt="Hospital Monitoring"
-        class="img-fluid w-100 rounded-4"
-        style="box-shadow:0 18px 40px rgba(0,0,0,.25);"
-      >
-    </div>
+<!-- ================= HEADER  1 ================= -->
 
-    <!-- CONTENT -->
-    <div class="col-12 col-md-6 order-2 text-center text-md-start">
 
-      <!-- BIG HEADING -->
-      <h2 class="fw-bold mb-4"
-          style="font-size:40px;color:#0f4c81;line-height:1.3;">
-        Hospital Patient Monitoring System
-      </h2>
 
-      <!-- BIG PARAGRAPH -->
-      <p class="mb-5 mx-auto mx-md-0"
-         style="
-           font-size:19px;
-           line-height:1.9;
-           color:#334155;
-           max-width:560px;
-         ">
-        A secure and reliable clinical monitoring platform designed to help
-        doctors and nurses observe patient vital signs in real time.
-        The system supports hospital workflows and significantly improves
-        patient safety and response time.
+<section class="hospital-monitoring-section">
+  <div class="container">
+
+    {% if hospital %}
+    <div class="text-center mb-5">
+      <h1 class="section-main-title">
+        {{ hospital.main_title }}
+      </h1>
+      <p class="section-sub-title">
+        {{ hospital.sub_title }}
       </p>
-
-      <!-- BIG BUTTON -->
-      <a href="/login/"
-         class="btn text-white fw-semibold px-5 py-3 rounded-pill"
-         style="
-           font-size:18px;
-           background:linear-gradient(135deg,#0f4c81,#17b3a3);
-         ">
-        Staff Login
-      </a>
-
     </div>
+
+    <div class="row align-items-center gy-5">
+      <!-- IMAGE -->
+      <div class="col-12 col-md-6 text-center">
+        <img
+          src="{{ hospital.image.url }}"
+          alt="Hospital Monitoring"
+          class="img-fluid rounded-4 hospital-img"
+        >
+      </div>
+
+      <!-- CONTENT -->
+      <div class="col-12 col-md-6 text-center text-md-start">
+        <h2 class="hospital-heading mb-4">
+          {{ hospital.heading }}
+        </h2>
+
+        <p class="hospital-paragraph mb-5">
+          {{ hospital.description }}
+        </p>
+
+        <a href="{{ hospital.login_url }}" class="btn hospital-btn">
+          <i class="bi bi-box-arrow-in-right me-2"></i>
+          Staff Login
+        </a>
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>
+<style>
+
+.hospital-monitoring-section {
+  background: linear-gradient(
+      rgba(15, 76, 129, 0.9),
+      rgba(23, 179, 163, 0.9)
+    ),
+    url("/static/images/bg-pattern.png");
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0;
+  border-radius: 28px;
+  color: #ffffff;
+}
+
+/* ===== SECTION TITLE ===== */
+
+.section-main-title {
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  color: #f8fafc;
+}
+
+.section-sub-title {
+  font-size: 20px;
+  line-height: 1.8;
+  max-width: 720px;
+  margin: 0 auto;
+  color: #e0f2fe;
+}
+
+/* ===== IMAGE ===== */
+
+.hospital-img {
+  max-width: 100%;
+  border-radius: 24px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.38);
+  transition: all 0.4s ease;
+}
+
+.hospital-img:hover {
+  transform: scale(1.05);
+}
+
+/* ===== CONTENT ===== */
+
+.hospital-heading {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 22px;
+  color: #ffffff;
+}
+
+.hospital-paragraph {
+  font-size: 19px;
+  line-height: 1.9;
+  max-width: 560px;
+  margin-bottom: 38px;
+  color: #e0f2fe;
+}
+
+/* ===== LOGIN BUTTON ===== */
+
+.hospital-btn {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 15px 44px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #ffffff, #e0f2fe);
+  color: #0f172a;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.3);
+  transition: all 0.35s ease;
+}
+
+.hospital-btn i {
+  font-size: 18px;
+}
+
+.hospital-btn:hover {
+  background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+  color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px rgba(0,0,0,0.45);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 992px) {
+  .hospital-heading {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-main-title {
+    font-size: 32px;
+  }
+
+  .section-sub-title {
+    font-size: 16px;
+  }
+
+  .hospital-heading {
+    font-size: 28px;
+  }
+
+  .hospital-paragraph {
+    font-size: 16px;
+  }
+
+  .hospital-btn {
+    font-size: 15px;
+    padding: 12px 30px;
+  }
+}
+
+</style>
 
 
-<!-- ================= HERO IMAGE ================= -->
 
-<!-- ===== SECTION TOPIC ===== -->
+
+<!-- =====   HEADER    2 ===== -->
+
+
+<div id="heroCarousel"
+     class="carousel slide carousel-fade py-4"
+     data-bs-ride="carousel"
+     data-bs-interval="3000">
+
+  <!-- INDICATORS -->
+  <div class="carousel-indicators">
+    {% for slide in slides %}
+      <button type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="{{ forloop.counter0 }}"
+              class="{% if forloop.first %}active{% endif %}">
+      </button>
+    {% endfor %}
+  </div>
+
+  <!-- SLIDES -->
+  <div class="carousel-inner">
+
+    {% for slide in slides %}
+    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+      <img src="{{ slide.image.url }}"
+           class="d-block w-100 carousel-img"
+           alt="{{ slide.title }}">
+
+      <div class="carousel-caption">
+        <h1>{{ slide.title }}</h1>
+        <p>{{ slide.subtitle }}</p>
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <!-- CONTROLS -->
+  <button class="carousel-control-prev"
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next"
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+<style>
+  .carousel-img{
+  height:75vh;
+  object-fit:cover;
+}
+
+.carousel-item::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  z-index:1;
+}
+
+.carousel-caption{
+  z-index:2;
+  bottom:35%;
+}
+
+.carousel-caption h1{
+  font-size:48px;
+  font-weight:700;
+}
+
+.carousel-caption p{
+  font-size:20px;
+}
+</style>
+
+
+
+<!-- =================  HEADER  3 ================= -->
+
+
+{% if smart %}
 <div class="container text-center my-5">
-  <h2 style="
-      font-size:44px;
-      font-weight:900;
-      color:#0f4c81;
-      margin-bottom:12px;
-      letter-spacing:0.5px;
-  ">
-    Smart Healthcare Solutions
+  <h2 style="font-size:44px;font-weight:900;color:#0f4c81;">
+    {{ smart.main_title }}
   </h2>
 
-  <p style="
-      font-size:19px;
-      color:#475569;
-      max-width:760px;
-      margin:0 auto;
-      line-height:1.8;
-  ">
-    Empowering hospitals with intelligent monitoring systems that enhance
-    patient safety, clinical efficiency, and real-time decision making.
+  <p style="font-size:19px;color:#475569;max-width:760px;margin:0 auto;">
+    {{ smart.main_subtitle }}
   </p>
 </div>
 
-<!-- ===== MAIN SECTION ===== -->
 <section style="padding:10px 0;color:#0f4c81;">
   <div class="container">
     <div class="row align-items-center gy-5">
 
       <!-- LEFT CONTENT -->
       <div class="col-12 col-md-6 text-center text-md-start">
-
-        <h1 style="
-            font-size:48px;
-            font-weight:900;
-            margin-bottom:26px;
-            line-height:1.2;
-        ">
-          Advanced Hospital Patient Monitoring
+        <h1 style="font-size:48px;font-weight:900;">
+          {{ smart.left_title }}
         </h1>
 
-        <p style="
-            font-size:19px;
-            line-height:1.9;
-            opacity:.95;
-            max-width:560px;
-            margin:0 auto;
-        " class="mx-md-0">
-          A hospital-grade clinical monitoring system designed to support doctors,
-          nurses, and healthcare professionals with accurate and real-time patient
-          health data.
+        <p style="font-size:19px;line-height:1.9;max-width:560px;">
+          {{ smart.left_description }}
         </p>
-
       </div>
 
       <!-- RIGHT IMAGE -->
       <div class="col-12 col-md-6">
-        <img
-          src="{% static 'images/pic1.jpg' %}"
-          alt="Patient Monitoring"
-          class="img-fluid w-100"
-          style="
-            border-radius:30px;
-            box-shadow:0 22px 50px rgba(0,0,0,.38);
-          "
-        >
+        <img src="{{ smart.image.url }}"
+             class="img-fluid w-100"
+             style="border-radius:30px;box-shadow:0 22px 50px rgba(0,0,0,.38);">
       </div>
-
     </div>
   </div>
 </section>
+{% endif %}
 
 
 
-<!-- ================= FULL IMAGE ================= -->
+<!-- ================= HEADER  4================= -->
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
 
 <section class="features-section">
   <div class="container">
@@ -217,34 +388,66 @@
             <p>Highly accurate medical data for critical healthcare decisions.</p>
           </div>
         </div>
-
       </div>
     </div>
-
   </div>
 </section>
-
 <style>
+
 .features-section {
-  padding: 80px 20px;
-  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  padding: 90px 20px;
+  background:
+    linear-gradient(
+      rgba(82, 130, 172, 0.08),
+      rgba(91, 183, 174, 0.08)
+    ),
+    linear-gradient(135deg, #f0f9ff, #ecfeff);
+  position: relative;
+  overflow: hidden;
+}
+
+.features-section::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #3dc7d3, transparent 70%);
+  top: -120px;
+  left: -120px;
+  opacity: 0.25;
+}
+
+.features-section::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #2dd4bf, transparent 70%);
+  bottom: -120px;
+  right: -120px;
+  opacity: 0.25;
+}
+
+.features-section .container {
+  position: relative;
+  z-index: 2;
 }
 
 .section-title {
   text-align: center;
-  font-size: 30px;
-  font-weight: 700;
+  font-size: 34px;
+  font-weight: 800;
   color: #0f172a;
 }
 
 .section-subtitle {
   text-align: center;
-  color: #64748b;
-  max-width: 600px;
-  margin: 10px auto 40px;
+  color: #475569;
+  max-width: 650px;
+  margin: 12px auto 45px;
+  font-size: 18px;
 }
 
-/* SCROLL */
 .scroll-wrapper {
   overflow: hidden;
   width: 100%;
@@ -252,31 +455,30 @@
 
 .scroll-track {
   width: max-content;
-  animation: scroll-left 25s linear infinite;
+  animation: scroll-left 28s linear infinite;
 }
 
-/* CARD (UNCHANGED) */
 .feature-card {
   width: 260px;
-  background: rgba(255,255,255,0.95);
-  border-radius: 18px;
-  padding: 35px 25px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 38px 26px;
   text-align: center;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.06);
-  transition: 0.4s ease;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 25px 55px rgba(79,70,229,0.25);
+  transform: translateY(-14px);
+  box-shadow: 0 28px 65px rgba(14,165,233,0.35);
 }
 
 .icon-box {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
   border-radius: 50%;
-  margin: 0 auto 20px;
+  margin: 0 auto 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,92 +490,158 @@
 }
 
 .feature-card h6 {
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: #0f172a;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .feature-card p {
   font-size: 16px;
   color: #475569;
-  line-height: 1.6;
+  line-height: 1.7;
   font-style: italic;
 }
 
-/* CONTINUOUS LEFT ➝ RIGHT */
 @keyframes scroll-left {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
-/* optional pause */
 .scroll-wrapper:hover .scroll-track {
   animation-play-state: paused;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .section-title { font-size: 28px; }
+  .section-subtitle { font-size: 16px; }
 }
 </style>
 
 
 
-<!-- ================= VITAL PARAMETERS ================= -->
 
-<section class="container section vitals-ui">
-  <div class="vitals-grid">
 
-  <div class="vitals-image">
-  <img
-    src="{% static 'images/pic3.jpg' %}"
-    alt="Vital Monitoring">
+<!-- ............ HEADER  5.........-->
+
+<div class="text-center py-3">
+  <h1 style="color: #0a0b0b;font-style: italic;  "> The health is Better</h1>
+  <h5>The people is better than!!!!</h5>
 </div>
 
-    <!-- CONTENT -->
-    <div class="vitals-content">
-      <h4 class="section-title">Vital Parameters Monitored</h4>
+{% for feature in feature_sections %}
+<section class="feature-section py-5">
+  <div class="container">
+    <div class="row align-items-center gy-4">
 
-      <div class="vitals-list">
-
-        <div class="vital-item">❤️ Heart Rate (HR)</div>
-        <div class="vital-item">🩺 Blood Pressure (BP)</div>
-        <div class="vital-item">🫁 Oxygen Saturation (SpO₂)</div>
-        <div class="vital-item">🌡 Body Temperature</div>
-        <div class="vital-item">💨 Respiratory Rate</div>
-        <div class="vital-item">🧪 Blood Glucose</div>
-        <div class="vital-item">📈 Electrocardiogram (ECG)</div>
-        <div class="vital-item">⚖ Body Mass Index (BMI)</div>
-
+      <!-- LEFT CONTENT -->
+      <div class="col-12 col-md-6 text-center text-md-start">
+        <h2 class="feature-title">{{ feature.main_title }}</h2>
+        <p class="feature-description">{{ feature.description }}</p>
+        <a href="{{ feature.button_url }}" class="btn feature-btn">{{ feature.button_text }}</a>
       </div>
-    </div>
 
+      <!-- RIGHT IMAGE -->
+      <div class="col-12 col-md-6 text-center">
+        <img src="{{ feature.image.url }}" alt="{{ feature.main_title }}" class="feature-image">
+      </div>
+
+    </div>
   </div>
 </section>
+{% endfor %}
+<style>
+  <style>
+.feature-section {
+  background: linear-gradient(135deg, #f0f9ff, #ecfeff);
+  padding: 80px 20px;
+  border-radius: 20px;
+  margin-bottom: 50px;
+}
+
+.feature-title {
+  font-size: 40px;
+  font-weight: 900;
+  color: #0f4c81;
+  margin-bottom: 20px;
+}
+
+.feature-description {
+  font-size: 18px;
+  color: #334155;
+  max-width: 500px;
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+.feature-btn {
+  font-size: 17px;
+  font-weight: 600;
+  padding: 14px 40px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #0f4c81, #17b3a3);
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.feature-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+.feature-image {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 25px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+  object-fit: cover;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+  .feature-title { font-size: 32px; }
+  .feature-description { font-size: 16px; max-width: 100%; }
+  .feature-btn { font-size: 15px; padding: 12px 30px; }
+  .feature-image { max-width: 100%; margin-top: 20px; }
+}
+</style>
+
+</style>
 
 
-<!-- ================= WORKFLOW ================= -->
+
+
+
+
+
+<!-- =================  HEADER  6================= -->
 
 
 <section class="py-5">
 <section class="py-5" style="background: linear-gradient(135deg,#cddceb,#c2c3c7);overflow:hidden;">
   <div class="container text-center">
-    <h4 class="fw-bold mb-3" style="font-size:30px;color:#0f172a;">Clinical Workflow</h4>
-    <p class="mx-auto mb-5" style="max-width:720px;color:#64748b;font-size:15px;line-height:1.6;">
+    <h4 class="fw-bold mb-3" style="font-size:35px;color:#0f172a;">Clinical Workflow</h4>
+    <p class="mx-auto mb-5" style="max-width:720px;color:#64748b;font-size:18px;line-height:1.6;">
       Patient health data flows securely from sensors to doctors, enabling fast and accurate clinical decisions.
     </p>
 
     <div class="scroll-container">
       <div class="scroll-track">
         <!-- Original Steps -->
-        <div class="step">👤 Patient</div>
-        <div class="step">🩺 Sensors</div>
-        <div class="step">📟 Monitoring</div>
-        <div class="step">🖥️ Server</div>
-        <div class="step">👨‍⚕️ Medical Staff</div>
+        <div class="step">Patient</div>
+        <div class="step">Sensors</div>
+        <div class="step">Monitoring</div>
+        <div class="step">Server</div>
+        <div class="step">Medical Staff</div>
 
         <!-- Duplicate for seamless loop -->
-        <div class="step">👤 Patient</div>
-        <div class="step">🩺 Sensors</div>
-        <div class="step">📟 Monitoring</div>
-        <div class="step">🖥️ Server</div>
-        <div class="step">👨‍⚕️ Medical Staff</div>
+        <div class="step">Patient</div>
+        <div class="step">Sensors</div>
+        <div class="step">Monitoring</div>
+        <div class="step">Server</div>
+        <div class="step">Medical Staff</div>
       </div>
     </div>
   </div>
@@ -422,207 +690,116 @@
 
 
 
-<!-- ================= SECURITY ================= -->
+<!-- =================  HEADER  7 ================= -->
 
 
-<div class="container text-center">
-  <h2 style="
-      font-size:34px;
-      font-weight:800;
-      color:#0f4c81;
-      margin-bottom:8px;
-  ">
-    Enterprise-Grade Data Protection
-  </h2>
+<section class="trusted-section py-5">
+  <div class="container">
 
-  <p style="
-      font-size:17px;
-      color:#475569;
-      max-width:720px;
-      margin:0 auto;
-      line-height:1.7;
-  ">
-    Protecting sensitive patient information with industry-leading
-    security standards and advanced access control mechanisms.
-  </p>
-</div>
-
-<!-- ===== IMAGE TEXT SECTION ===== -->
-<section class="image-text reverse" style="font-size: 19px;">
-  <div class="image-text-img" >
-    <img src="{% static 'images/pic5.jpg' %}" alt="Data Security">
-  </div>
-
-  <div class="image-text-content">
-    <h4>Data Security & Privacy</h4>
-    <ul>
-      <li>Authorized access for doctors and nurses only</li>
-      <li>Encrypted patient medical records</li>
-      <li>Secure login and authentication</li>
-      <li>Compliance with healthcare data standards</li>
-    </ul>
-  </div>
-</section>
-
-
-<!-- ================= TRUST ================= -->
-
-
-
-<section class="container py-4">
-  <!-- ===== SECTION HEADING ===== -->
-  <div class="text-center mb-5">
-    <h2 style="
-        font-size:44px;
-        font-weight:900;
-        color:#0f4c81;
-        margin-bottom:14px;
-        letter-spacing:0.4px;
-    ">
-      Trusted by Leading Hospitals
-    </h2>
-
-    <p style="
-        font-size:19px;
-        color:#475569;
-        max-width:760px;
-        margin:0 auto;
-        line-height:1.85;
-    ">
-      Advanced monitoring solutions designed to support doctors, nurses,
-      and healthcare institutions with real-time, reliable patient data.
-    </p>
-  </div>
-
-  <!-- ===== CONTENT ROW ===== -->
-  <div class="row align-items-center g-4">
-
-    <!-- LEFT IMAGE -->
-    <div class="col-12 col-md-12 col-lg-3">
-      <img src="{% static 'images/pic2.jpg' %}"
-           alt="Hospital Care"
-           class="img-fluid w-100"
-           style="
-             aspect-ratio:3/4;
-             object-fit:cover;
-             border-radius:26px;
-             box-shadow:0 20px 45px rgba(0,0,0,.28);
-           ">
+    {% for trusted in trusted_sections %}
+    <div class="text-center mb-5">
+      <h2 class="trusted-title">{{ trusted.title }}</h2>
+      <p class="trusted-subtitle">{{ trusted.subtitle }}</p>
     </div>
 
-    <!-- CENTER CONTENT -->
-    <div class="col-12 col-md-12 col-lg-6">
-      <div style="
-          background:#ffffff;
-          padding:100px 56px;
-          border-radius:34px;
-          text-align:center;
-          box-shadow:0 26px 55px rgba(0,0,0,.18);
-      ">
+    <div class="row align-items-center g-5">
+      <div class="col-12 col-lg-5 text-center">
+        <img src="{{ trusted.image.url }}" alt="Hospital Care" class="trusted-image">
+      </div>
 
-        <h4 style="
-            font-size:34px;
-            font-weight:900;
-            color:#0f4c81;
-            margin-bottom:26px;
-        ">
-          Why Hospitals Trust This System
-        </h4>
-
-        <p style="
-            font-size:18.5px;
-            line-height:2;
-            color:#334155;
-            margin:0;
-        ">
-          This advanced hospital-grade monitoring platform improves patient
-          safety, reduces emergency response time, and enhances healthcare
-          quality. Built around real hospital workflows and strict clinical
-          standards to deliver accurate, real-time patient data.
-        </p>
-
+      <div class="col-12 col-lg-7">
+        <div class="trusted-card">
+          <h3>{{ trusted.content_title }}</h3>
+          <p>{{ trusted.content_description }}</p>
+        </div>
       </div>
     </div>
-
-    <!-- RIGHT IMAGE -->
-    <div class="col-12 col-md-12 col-lg-3">
-      <img src="{% static 'images/pic3.jpg' %}"
-           alt="Medical Technology"
-           class="img-fluid w-100"
-           style="
-             aspect-ratio:3/4;
-             object-fit:cover;
-             border-radius:26px;
-             box-shadow:0 20px 45px rgba(0,0,0,.28);
-           ">
-    </div>
+    {% endfor %}
 
   </div>
 </section>
 
-
-
-<!-- ================= STYLES ================= -->
-
 <style>
-
-/* VITALS */
-.vitals-ui{
-  background:#ffffff;
-  padding:3.5rem 3rem;
-  border-radius:16px;
-  box-shadow:0 12px 32px rgba(0,0,0,0.06);
-}
-.vitals-grid{
-  display:grid;
-  grid-template-columns:1fr 1.1fr;
-  gap:50px;
-  align-items:center;
-}
-.vitals-image img{
-  width:100%;
-  border-radius:14px;
-  object-fit:cover;
-}
-.vitals-list{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin-top:1.8rem;
-}
-.vital-item{
-  background:#f8fafc;
-  border:1px solid #e5e7eb;
-  border-radius:12px;
-  padding:12px;
-  font-size:14px;
-  font-weight:500;
+/* ===== TRUSTED SECTION ===== */
+.trusted-section {
+  background: linear-gradient(135deg, #f0f9ff, #ecfeff);
+  padding: 80px 20px;
 }
 
-/* IMAGE + TEXT */
-.image-text{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;
-  padding:4rem 5%;
-  align-items:center;
-}
-.image-text.reverse{
-  direction:rtl;
-}
-.image-text.reverse *{
-  direction:ltr;
-}
-.image-text-img img{
-  width:100%;
-  border-radius:10px;
-}
-.image-text-content li{
-  padding:6px 0;
+/* TITLE */
+.trusted-title {
+  font-size: 44px;
+  font-weight: 900;
+  color: #0a0b0b;
+  margin-bottom: 14px;
 }
 
+.trusted-subtitle {
+  font-size: 19px;
+  color: #121314;
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.85;
+}
 
+/* IMAGE */
+.trusted-image {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.25);
+  margin: 0 auto;
+}
+
+/* CONTENT CARD */
+.trusted-card {
+  background: #ffffff;
+  padding: 70px 55px;
+  border-radius: 34px;
+  box-shadow: 0 28px 60px rgba(0,0,0,0.18);
+}
+
+.trusted-card h3 {
+  font-size: 34px;
+  font-weight: 900;
+  color: #111314;
+  margin-bottom: 24px;
+}
+
+.trusted-card p {
+  font-size: 18.5px;
+  line-height: 2;
+  color: #334155;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .trusted-image {
+    max-width: 350px;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .trusted-title {
+    font-size: 30px;
+  }
+
+  .trusted-card {
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .trusted-card h3 {
+    font-size: 26px;
+  }
+
+  .trusted-card p {
+    font-size: 16px;
+  }
+}
 </style>
-
 
 {% endblock %}
